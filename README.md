@@ -25,8 +25,7 @@ resume-builder/
 ├── scripts/
 │   └── generate_pdf.py             # HTML → A4 PDF（Playwright）
 ├── templates/
-│   ├── base.html                   # 极简模板（Mustache 风格占位符）
-│   └── example_王炳晟.html         # 实际产出示例
+│   └── base.html                   # 极简模板（Mustache 风格占位符）
 └── README.md
 ```
 
@@ -56,9 +55,3 @@ Playwright 的 `page.pdf(path=含中文路径)` 在 Windows 上会因 GBK 编码
 
 - Python >= 3.10
 - Playwright（`pip install playwright && playwright install chromium`）
-
-## 产出示例
-
-![简历示例](templates/example_王炳晟.html)
-
-参考 `templates/example_王炳晟.html` — 一份完整的 2 页网络安全 + AI Agent 开发方向简历。
