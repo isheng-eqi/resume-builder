@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>王炳晟 · 简历</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --text: #1d1d1f;
+    --text2: #6e6e73;
+    --accent: #222;
+    --divider: #d2d2d7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    background: #f5f5f7; display: flex; justify-content: center;
+    color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 210mm; min-height: 297mm; background: #fff;
+    padding: 50px 56px 44px 56px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  /* ── Header ── */
+  header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-bottom: 22px; margin-bottom: 26px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .name { font-size: 36px; font-weight: 600; letter-spacing: 5px; color: var(--accent); }
+  .name sub { font-weight: 300; font-size: 15px; letter-spacing: 3px; color: var(--text2); display: block; margin-top: 4px; }
+  .meta { text-align: right; font-size: 12.5px; color: var(--text2); line-height: 1.8; }
+
+  /* ── Section ── */
+  section { margin-bottom: 22px; }
+  .sec-title {
+    font-size: 10.5px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: #86868b; margin-bottom: 13px;
+  }
+
+  /* ── Projects (hero position) ── */
+  .proj-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .proj-card {
+    border: 1px solid #e8e8ed; border-radius: 8px; padding: 14px 16px;
+    transition: border-color 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .proj-card:hover { border-color: #b0b0b8; }
+  .proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+  .proj-name { font-size: 14px; font-weight: 600; color: var(--accent); }
+  .proj-lang { font-size: 10px; color: #aaa; background: #f5f5f7; padding: 1px 7px; border-radius: 3px; white-space: nowrap; }
+  .proj-desc { font-size: 12px; color: var(--text2); line-height: 1.6; margin-bottom: 6px; flex: 1; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .proj-tag { font-size: 10.5px; color: #6e6e73; background: #f5f5f7; padding: 1px 7px; border-radius: 3px; letter-spacing: 0.2px; }
+  .proj-link { font-size: 11px; color: #3a7ca5; text-decoration: none; margin-top: 6px; display: inline-block; }
+  .proj-star { color: #c9a02b; font-size: 11px; }
+
+  /* ── Skills ── */
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; }
+  .skill-block { }
+  .skill-label { font-size: 10.5px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #a0a0a5; margin-bottom: 5px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .skill-tag { font-size: 12px; color: #3a3a3c; background: #f5f5f7; padding: 2px 8px; border-radius: 4px; }
+  .skill-tag.hl { color: var(--accent); font-weight: 500; }
+
+  /* ── Timeline (security projects, secondary) ── */
+  .tl-item { position: relative; padding-left: 16px; margin-bottom: 14px; border-left: 1px solid var(--divider); }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+  .tl-role { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .tl-date { font-size: 11px; color: #aaa; white-space: nowrap; }
+  .tl-desc { font-size: 12.5px; color: var(--text2); line-height: 1.65; }
+  .tl-tech { font-size: 10.5px; color: #b0b0b5; margin-top: 4px; }
+
+  /* ── Education & Traits ── */
+  .edu-line { font-size: 13px; color: var(--text2); display: flex; gap: 24px; }
+  .edu-line strong { color: var(--accent); font-weight: 600; }
+  .trait-list { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .trait-list li { font-size: 12.5px; color: var(--text2); list-style: none; padding-left: 14px; position: relative; }
+  .trait-list li::before { content: '—'; position: absolute; left: 0; color: #c6c6c8; font-size: 10px; }
+
+  @media print { body { background: #fff; } .page { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══ HEADER ═══ -->
+  <header>
+    <div>
+      <div class="name">王炳晟<sub>网络安全 · AI Agent 开发</sub></div>
+    </div>
+    <div class="meta">
+      山西 · 太原 ｜ 本科<br>
+      15713518231<br>
+      github.com/isheng-eqi<br>
+      ishengeqi@163.com
+    </div>
+  </header>
+
+  <!-- ═══ GITHUB 开源项目 ═══ -->
+  <section>
+    <div class="sec-title">开源项目 · Claude Code Skills</div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">exp-report-builder</span>
+          <span class="proj-lang">Python</span>
+        </div>
+        <div class="proj-desc">实验报告自动生成引擎。从实验指导书和模板自适应提取内容，Claude 驱动内容填充，Python 处理文档写入，零固定结构依赖。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Claude Code Skill</span>
+          <span class="proj-tag">docx 自动化</span>
+          <span class="proj-tag">自适应模板解析</span>
+          <span class="proj-tag">PDF 导出</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/exp-report-builder">github.com/isheng-eqi/exp-report-builder</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">video-maker</span>
+          <span class="proj-lang">Python</span>
+        </div>
+        <div class="proj-desc">AI 视频生成工具链。从话题到成品视频一键完成，支持文字卡片 / AI 绘图 / AI 生成视频三种模式，集成 Kling API 与本地渲染管线。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Claude Code Skill</span>
+          <span class="proj-tag">MoviePy</span>
+          <span class="proj-tag">Kling API</span>
+          <span class="proj-tag">分镜脚本</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/video-maker">github.com/isheng-eqi/video-maker</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">html-ppt-video</span>
+          <span class="proj-lang">Python</span>
+        </div>
+        <div class="proj-desc">视频 → HTML PPT 引擎。自动分析视频视觉 DNA（色调/构图/节奏）并生成匹配风格的 3D 动态 HTML 演示文稿，支持 Three.js 纹理内嵌。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Claude Code Skill</span>
+          <span class="proj-tag">Three.js</span>
+          <span class="proj-tag">视觉分析</span>
+          <span class="proj-tag">3D 渲染</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/html-ppt-video">github.com/isheng-eqi/html-ppt-video</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">media-crawler-easy</span>
+          <span class="proj-lang">Python</span>
+          <span class="proj-star">★ 1</span>
+        </div>
+        <div class="proj-desc">多平台社媒评论采集爬虫。覆盖 B站 / 小红书 / 抖音 / 快手 / 微博 / 贴吧 / 知乎 7 大平台，支持扫码登录、关键词搜索、HTML 报告自动生成。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Claude Code Skill</span>
+          <span class="proj-tag">Playwright</span>
+          <span class="proj-tag">多平台爬虫</span>
+          <span class="proj-tag">HTML 报告</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/media-crawler-easy">github.com/isheng-eqi/media-crawler-easy</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">skill-builder-v3</span>
+          <span class="proj-lang">Python</span>
+        </div>
+        <div class="proj-desc">自进化技能引擎。三层架构六原语，Claude 驱动的闭合修复循环：审计 → 判定 → 修复 → 执行 → 验证 → 记录，同一套流程优化任意 Skill 包括自身。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Claude Code Skill</span>
+          <span class="proj-tag">自进化系统</span>
+          <span class="proj-tag">元编程</span>
+          <span class="proj-tag">闭合修复循环</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/skill-builder-v3">github.com/isheng-eqi/skill-builder-v3</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">bazi-ishengmind</span>
+          <span class="proj-lang">—</span>
+          <span class="proj-star">★ 1</span>
+        </div>
+        <div class="proj-desc">八字命理分析 Claude Code Skill。基于《滴天髓》理论，调用 MCP 命盘工具自动排盘并解读内在能量体验与自我认知。</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Claude Code Skill</span>
+          <span class="proj-tag">MCP 集成</span>
+          <span class="proj-tag">八字命理</span>
+          <span class="proj-tag">结构化解读</span>
+        </div>
+        <a class="proj-link" href="https://github.com/isheng-eqi/bazi-ishengmind">github.com/isheng-eqi/bazi-ishengmind</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ AGENT 开发能力 ═══ -->
+  <section>
+    <div class="sec-title">AI Agent 开发能力</div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="skill-label">Skill 架构与工程化</div>
+        <div class="skill-tags">
+          <span class="skill-tag hl">Claude Code Skill 开发</span>
+          <span class="skill-tag">MCP 协议集成</span>
+          <span class="skill-tag">三层架构设计</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Tool Use 编排</span>
+          <span class="skill-tag">子代理调度</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">自动化与工具链</div>
+        <div class="skill-tags">
+          <span class="skill-tag hl">Playwright 浏览器自动化</span>
+          <span class="skill-tag">文档解析与生成 (python-docx / pdfplumber)</span>
+          <span class="skill-tag">视频合成 (MoviePy)</span>
+          <span class="skill-tag">3D 渲染 (Three.js)</span>
+          <span class="skill-tag">Git / GitHub 项目维护</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 网安能力 ═══ -->
+  <section>
+    <div class="sec-title">网络安全</div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="skill-label">渗透测试</div>
+        <div class="skill-tags">
+          <span class="skill-tag hl">Web 渗透测试</span>
+          <span class="skill-tag hl">SQL 注入 (MySQL / MSSQL / Oracle)</span>
+          <span class="skill-tag">XSS · CSRF</span>
+          <span class="skill-tag">SSRF · XXE</span>
+          <span class="skill-tag">RCE 利用与绕过</span>
+          <span class="skill-tag">文件上传 / 文件包含</span>
+          <span class="skill-tag">PHP 反序列化漏洞</span>
+          <span class="skill-tag">DNSLog 盲注</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">工具与支撑</div>
+        <div class="skill-tags">
+          <span class="skill-tag hl">Burp Suite</span>
+          <span class="skill-tag hl">SQLMap</span>
+          <span class="skill-tag">Yakit</span>
+          <span class="skill-tag">Fiddler / Charles</span>
+          <span class="skill-tag">Python 脚本</span>
+          <span class="skill-tag">JS 逆向 / 反调试</span>
+          <span class="skill-tag">PHP 代码审计</span>
+          <span class="skill-tag">WAF 绕过</span>
+          <span class="skill-tag">Gopher 协议攻击</span>
+          <span class="skill-tag">MobSF 移动安全</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 网安项目 ═══ -->
+  <section>
+    <div class="sec-title">安全研究</div>
+
+    <div class="tl-item">
+      <div class="tl-head">
+        <span class="tl-role">Web 漏洞综合攻防研究</span>
+        <span class="tl-date">2024 – 2025</span>
+      </div>
+      <p class="tl-desc">搭建多类型漏洞靶场，覆盖 SQL 注入（MySQL / SQL Server / Oracle 三库）、XSS、CSRF、SSRF、XXE、RCE、文件漏洞、反序列化等主流 Web 漏洞的完整攻击链。精通报错注入（UpdateXML / ExtractValue / Floor）、布尔盲注、时间盲注、DNSLog 盲注及位移注入等进阶手法。研究 PHP 反序列化利用链，涵盖原生反序列化、魔术方法触发、字符串逃逸及 CVE-2016-7124。</p>
+      <div class="tl-tech">SQL注入 · 报错注入 · 盲注 · 反序列化 · XXE OOB · JS逆向 · PHP安全</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-head">
+        <span class="tl-role">SSRF 内网探测与 Gopher 协议攻击链</span>
+        <span class="tl-date">2024</span>
+      </div>
+      <p class="tl-desc">利用 SSRF 漏洞进行内网服务探测，绕过 IP 白名单 / 域名限制（进制转换、短网址、DNS 重绑定、3XX 重定向等）。结合 Gopher 协议攻击内网 Redis / MySQL，使用 Gopherus 写入 Webshell，实现 SSRF → 内网横向移动完整攻击链路。</p>
+      <div class="tl-tech">SSRF · Gopher协议 · 内网探测 · Redis攻击 · 绕过技术 · 横向移动</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-head">
+        <span class="tl-role">渗透测试工具链建设</span>
+        <span class="tl-date">2023 – 2025</span>
+      </div>
+      <p class="tl-desc">自主收集与配置 60+ 款专业安全工具，覆盖信息收集、漏洞扫描、流量分析、代码审计、模糊测试及移动安全等完整环节，支撑日常漏洞挖掘与复现演练。</p>
+      <div class="tl-tech">Burp Suite · SQLMap · Yakit · OneForAll · MobSF · ffuf · XSStrike</div>
+    </div>
+  </section>
+
+  <!-- ═══ 教育 + 特质 ═══ -->
+  <section>
+    <div class="sec-title">教育</div>
+    <div class="edu-line">
+      <span><strong>本科</strong> · 太原理工大学（211 · 双一流）</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">特质</div>
+    <ul class="trait-list">
+      <li>全栈自动化思维 — 从渗透到内容生成到命理，用 AI Agent 串联一切</li>
+      <li>独立的漏洞挖掘思维，快速定位攻击面与注入点</li>
+      <li>手工测试与自动化工具结合，擅长 Python 脚本辅助</li>
+      <li>GitHub 开源项目持续输出，代码可查可验证</li>
+      <li>持续关注 AI + 安全交叉领域，保持技术敏感度</li>
+    </ul>
+  </section>
+
+</div>
+</body>
+</html>

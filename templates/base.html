@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{NAME}} · 简历</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --text: #1d1d1f;
+    --text2: #6e6e73;
+    --accent: #222;
+    --divider: #d2d2d7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    background: #f5f5f7; display: flex; justify-content: center;
+    color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 210mm; min-height: 297mm; background: #fff;
+    padding: 50px 56px 44px 56px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  /* ── Header ── */
+  header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-bottom: 22px; margin-bottom: 26px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .name { font-size: 36px; font-weight: 600; letter-spacing: 5px; color: var(--accent); }
+  .name sub { font-weight: 300; font-size: 15px; letter-spacing: 3px; color: var(--text2); display: block; margin-top: 4px; }
+  .meta { text-align: right; font-size: 12.5px; color: var(--text2); line-height: 1.8; }
+
+  /* ── Section ── */
+  section { margin-bottom: 22px; }
+  .sec-title {
+    font-size: 10.5px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: #86868b; margin-bottom: 13px;
+  }
+
+  /* ── Summary ── */
+  .summary { font-size: 13.5px; color: var(--text2); line-height: 1.8; }
+
+  /* ── Project Cards (for GitHub repos) ── */
+  .proj-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .proj-card {
+    border: 1px solid #e8e8ed; border-radius: 8px; padding: 14px 16px;
+    display: flex; flex-direction: column;
+  }
+  .proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+  .proj-name { font-size: 14px; font-weight: 600; color: var(--accent); }
+  .proj-lang { font-size: 10px; color: #aaa; background: #f5f5f7; padding: 1px 7px; border-radius: 3px; white-space: nowrap; }
+  .proj-desc { font-size: 12px; color: var(--text2); line-height: 1.6; margin-bottom: 6px; flex: 1; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .proj-tag { font-size: 10.5px; color: #6e6e73; background: #f5f5f7; padding: 1px 7px; border-radius: 3px; letter-spacing: 0.2px; }
+  .proj-link { font-size: 11px; color: #3a7ca5; text-decoration: none; margin-top: 6px; display: inline-block; }
+  .proj-star { color: #c9a02b; font-size: 11px; }
+
+  /* ── Skills ── */
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; }
+  .skill-label { font-size: 10.5px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #a0a0a5; margin-bottom: 5px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .skill-tag { font-size: 12px; color: #3a3a3c; background: #f5f5f7; padding: 2px 8px; border-radius: 4px; }
+  .skill-tag.hl { color: var(--accent); font-weight: 500; }
+
+  /* ── Timeline (for work/research experience) ── */
+  .tl-item { position: relative; padding-left: 16px; margin-bottom: 14px; border-left: 1px solid var(--divider); }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+  .tl-role { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .tl-date { font-size: 11px; color: #aaa; white-space: nowrap; }
+  .tl-sub { font-size: 12px; color: #6e6e73; font-weight: 500; margin-bottom: 4px; }
+  .tl-desc { font-size: 12.5px; color: var(--text2); line-height: 1.65; }
+  .tl-tech { font-size: 10.5px; color: #b0b0b5; margin-top: 4px; }
+
+  /* ── Education ── */
+  .edu-line { font-size: 13px; color: var(--text2); display: flex; gap: 24px; }
+  .edu-line strong { color: var(--accent); font-weight: 600; }
+
+  /* ── Traits ── */
+  .trait-list { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .trait-list li { font-size: 12.5px; color: var(--text2); list-style: none; padding-left: 14px; position: relative; }
+  .trait-list li::before { content: '—'; position: absolute; left: 0; color: #c6c6c8; font-size: 10px; }
+
+  /* ── Certifications ── */
+  .cert-list { font-size: 12.5px; color: var(--text2); }
+  .cert-list li { margin-bottom: 2px; }
+
+  @media print { body { background: #fff; } .page { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══ HEADER ═══ -->
+  <header>
+    <div>
+      <div class="name">{{NAME}}<sub>{{TAGLINE}}</sub></div>
+    </div>
+    <div class="meta">
+      {{LOCATION}}<br>
+      {{PHONE}}<br>
+      {{GITHUB_URL}}<br>
+      {{EMAIL}}
+    </div>
+  </header>
+
+  <!-- ═══ 开源项目 ═══ -->
+  {{#HAS_GITHUB}}
+  <section>
+    <div class="sec-title">开源项目</div>
+    <div class="proj-grid">
+      {{#GITHUB_PROJECTS}}
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-name">{{PROJ_NAME}}</span>
+          <span class="proj-lang">{{PROJ_LANG}}</span>
+          {{#PROJ_STAR}}<span class="proj-star">★ {{PROJ_STAR}}</span>{{/PROJ_STAR}}
+        </div>
+        <div class="proj-desc">{{PROJ_DESC}}</div>
+        <div class="proj-tags">
+          {{#PROJ_TAGS}}<span class="proj-tag">{{.}}</span>{{/PROJ_TAGS}}
+        </div>
+        <a class="proj-link" href="{{PROJ_URL}}">{{PROJ_URL}}</a>
+      </div>
+      {{/GITHUB_PROJECTS}}
+    </div>
+  </section>
+  {{/HAS_GITHUB}}
+
+  <!-- ═══ 技能 ═══ -->
+  <section>
+    <div class="sec-title">技能</div>
+    {{#SKILL_SECTIONS}}
+    <div class="skills-grid">
+      {{#SKILL_BLOCKS}}
+      <div class="skill-block">
+        <div class="skill-label">{{SKILL_CATEGORY}}</div>
+        <div class="skill-tags">
+          {{#SKILLS}}<span class="skill-tag{{#.hl}} hl{{/.hl}}">{{.name}}</span>{{/SKILLS}}
+        </div>
+      </div>
+      {{/SKILL_BLOCKS}}
+    </div>
+    {{/SKILL_SECTIONS}}
+  </section>
+
+  <!-- ═══ 项目经历 ═══ -->
+  {{#HAS_PROJECTS}}
+  <section>
+    <div class="sec-title">项目经历</div>
+    {{#PROJECTS}}
+    <div class="tl-item">
+      <div class="tl-head">
+        <span class="tl-role">{{PROJ_TITLE}}</span>
+        <span class="tl-date">{{PROJ_DATE}}</span>
+      </div>
+      {{#PROJ_SUBTITLE}}<div class="tl-sub">{{PROJ_SUBTITLE}}</div>{{/PROJ_SUBTITLE}}
+      <div class="tl-desc">{{PROJ_DETAIL}}</div>
+      {{#PROJ_TECH}}<div class="tl-tech">{{PROJ_TECH}}</div>{{/PROJ_TECH}}
+    </div>
+    {{/PROJECTS}}
+  </section>
+  {{/HAS_PROJECTS}}
+
+  <!-- ═══ 工作经历 ═══ -->
+  {{#HAS_WORK}}
+  <section>
+    <div class="sec-title">工作经历</div>
+    {{#WORK_ITEMS}}
+    <div class="tl-item">
+      <div class="tl-head">
+        <span class="tl-role">{{WORK_ROLE}}</span>
+        <span class="tl-date">{{WORK_DATE}}</span>
+      </div>
+      <div class="tl-sub">{{WORK_COMPANY}}</div>
+      <div class="tl-desc">{{WORK_DESC}}</div>
+    </div>
+    {{/WORK_ITEMS}}
+  </section>
+  {{/HAS_WORK}}
+
+  <!-- ═══ 教育 ═══ -->
+  <section>
+    <div class="sec-title">教育</div>
+    <div class="edu-line">
+      {{#EDUCATION}}
+      <span><strong>{{DEGREE}}</strong>{{#SCHOOL}} · {{SCHOOL}}{{#SCHOOL_TAG}}（{{SCHOOL_TAG}}）{{/SCHOOL_TAG}}{{/SCHOOL}}</span>
+      {{/EDUCATION}}
+    </div>
+  </section>
+
+  <!-- ═══ 特质 ═══ -->
+  {{#HAS_TRAITS}}
+  <section>
+    <div class="sec-title">特质</div>
+    <ul class="trait-list">
+      {{#TRAITS}}<li>{{.}}</li>{{/TRAITS}}
+    </ul>
+  </section>
+  {{/HAS_TRAITS}}
+
+  <!-- ═══ 证书 ═══ -->
+  {{#HAS_CERTS}}
+  <section>
+    <div class="sec-title">证书</div>
+    <ul class="cert-list">
+      {{#CERTS}}<li>{{.}}</li>{{/CERTS}}
+    </ul>
+  </section>
+  {{/HAS_CERTS}}
+
+</div>
+</body>
+</html>
